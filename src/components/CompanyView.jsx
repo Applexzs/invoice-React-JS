@@ -1,4 +1,6 @@
-export const CompanyView = ({title ,company}) => {
+import PropTypes from "prop-types";
+
+export const CompanyView = ({title, company}) => {
     return (
         <>
             <h3>{ title }</h3>
@@ -8,4 +10,9 @@ export const CompanyView = ({title ,company}) => {
             </ul>
         </>
     )
+}
+
+CompanyView.propTypes = {
+    title: PropTypes.string.isRequired,
+    company: PropTypes.object.isRequired
 }
