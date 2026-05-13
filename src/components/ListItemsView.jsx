@@ -1,0 +1,26 @@
+import { RowItemView } from "./RowItemView";
+
+export const ListItemsView = ({ title, items }) => {
+  return (
+    <>
+      <h4 className="my-3">{title}</h4>
+      <table className="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map(({ id, product, quatity, price }) => {
+            return (
+              <RowItemView key={id} product={product} price={price} quatity={quatity} id={id}/>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+};
