@@ -20,19 +20,19 @@ export const invoice = {
             id: 1,
             product: "CPU Intel i7",
             price: 499,
-            quatity: 1
+            quantity: 1
         },
         {
             id: 2,
             product: "Corsair Keyboard",
             price: 150,
-            quatity: 1
+            quantity: 2
         },
         {
             id: 3,
             product: "Monitor Asus",
             price: 300,
-            quatity: 1
+            quantity: 1
         },
     ]
 

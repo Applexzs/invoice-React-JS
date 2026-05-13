@@ -16,9 +16,9 @@ export const ListItemsView = ({ title, items }) => {
           </tr>
         </thead>
         <tbody>
-          {items.map(({ id, product, quatity, price }) => {
+          {items.map(({ id, product, quantity, price }) => {
             return (
-              <RowItemView key={id} product={product} price={price} quatity={quatity} id={id}/>
+              <RowItemView key={id} product={product} price={price} quantity={quantity} id={id}/>
             );
           })}
         </tbody>
