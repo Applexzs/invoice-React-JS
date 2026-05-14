@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 
-export const RowItemView = ({id, product, quantity, price}) => {
+export const RowItemView = ({id, product, quantity, price, handlerDeleteItem}) => {
     return(
         <>
             <tr>
@@ -8,6 +8,7 @@ export const RowItemView = ({id, product, quantity, price}) => {
                 <td>{product}</td>
                 <td>{price}$</td>
                 <td>{quantity}</td>
+                <td><button className="btn btn-danger" onClick={() => handlerDeleteItem(id)}>Eliminar</button></td>
               </tr>
         </>
     )

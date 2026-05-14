@@ -28,6 +28,8 @@ const invoiceInitial = {
 };
 
 export const InvoiceApp = () => {
+
+  const [ activeForm, setActiveForm ] = useState(false);
   const [invoice, setInvoice] = useState(invoiceInitial);
 
   const [items, setItems] = useState([]);
@@ -73,6 +75,16 @@ export const InvoiceApp = () => {
     setCounter(counter + 1);
   };
 
+
+  const handlerDeleteItem = (id) => {
+    setItems(items.filter(item => item.id  !== id));
+    
+  }
+
+  const onActiveForm = () => {
+    setActiveForm(!activeForm);
+  }
+
   return (
     <>
       <div className="container">
@@ -91,9 +103,11 @@ export const InvoiceApp = () => {
               </div>
             </div>
 
-            <ListItemsView title="Productos de la factura" items={items} />
+            <ListItemsView title="Productos de la factura" items={items} handlerDeleteItem={ id => handlerDeleteItem(id)}/>
             <TotalView total={total} />
-            <FormItemsView handler={(newItem) => handlerAddItems(newItem)}/>
+            <button className="btn btn-secondary m-3" onClick={onActiveForm}>{!activeForm ? "Agregar Item" : "Ocultar Form"}</button>
+            {!activeForm ? "" : <FormItemsView handler={(newItem) => handlerAddItems(newItem)}/>}
+            
           </div>
         </div>
       </div>

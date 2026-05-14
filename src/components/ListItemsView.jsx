@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 
 import { RowItemView } from "./RowItemView";
 
-export const ListItemsView = ({ title, items }) => {
+export const ListItemsView = ({ title, items, handlerDeleteItem }) => {
   return (
     <>
       <h4 className="my-3">{title}</h4>
@@ -13,12 +13,13 @@ export const ListItemsView = ({ title, items }) => {
             <th>Product</th>
             <th>Precio</th>
             <th>Cantidad</th>
+            <th>Eliminar</th>
           </tr>
         </thead>
         <tbody>
           {items.map(({ id, product, quantity, price }) => {
             return (
-              <RowItemView key={id} product={product} price={price} quantity={quantity} id={id}/>
+              <RowItemView key={id} product={product} price={price} quantity={quantity} id={id} handlerDeleteItem={ id => handlerDeleteItem(id)}/>
             );
           })}
         </tbody>
